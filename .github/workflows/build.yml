@@ -12,8 +12,9 @@ jobs:
   build-images:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        service: [kokoro, piper-ffmpeg]
+        service: [kokoro, piper-ffmpeg, hyperframes-render, remotion-render, xtts-cloner]
     steps:
       - uses: actions/checkout@v4
       - name: Set lowercase GHCR owner
