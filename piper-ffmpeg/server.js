@@ -31,27 +31,27 @@ const VOICES_DIR = process.env.VOICES_DIR || '/app/voices';
 const VOICE_CATALOG = {
   'en_US-ryan-medium': {
     id: 'en_US-ryan-medium',
-    label: 'Ryan — US Male Narrator',
+    label: 'Ryan - US Male Narrator',
     file: 'en_US-ryan-medium.onnx',
   },
   'en_US-amy-medium': {
     id: 'en_US-amy-medium',
-    label: 'Amy — US Female Crisp',
+    label: 'Amy - US Female Crisp',
     file: 'en_US-amy-medium.onnx',
   },
   'en_US-lessac-medium': {
     id: 'en_US-lessac-medium',
-    label: 'Lessac — US Studio Female',
+    label: 'Lessac - US Studio Female',
     file: 'en_US-lessac-medium.onnx',
   },
   'en_GB-alba-medium': {
     id: 'en_GB-alba-medium',
-    label: 'Alba — UK Scottish Female',
+    label: 'Alba - UK Scottish Female',
     file: 'en_GB-alba-medium.onnx',
   },
   'en_GB-northern_english_male-medium': {
     id: 'en_GB-northern_english_male-medium',
-    label: 'Northern — UK Male Documentary',
+    label: 'Northern - UK Male Documentary',
     file: 'en_GB-northern_english_male-medium.onnx',
   },
 };
@@ -235,8 +235,9 @@ app.post('/api/tts', checkAuth, async (req, res) => {
 
     const audioBuffer = fs.readFileSync(finalPath);
     res.setHeader('X-Actual-Voice', resolved.id);
-    res.setHeader('X-Voice-Label', resolved.label);
-    res.setHeader('X-Actual-Engine', 'piper-express');
+res.setHeader('X-Voice-Label', resolved.label.replace(/[^\x20-\x7E]/g, '-'));
+res.setHeader('X-Actual-Engine', 'piper-express');
+   
 
     if (returnBase64) {
       return res.json({
