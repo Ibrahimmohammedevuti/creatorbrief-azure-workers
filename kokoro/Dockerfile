@@ -5,8 +5,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
-RUN pip install --no-cache-dir "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu && \
-    pip install --no-cache-dir fastapi uvicorn "kokoro>=0.9.4" soundfile numpy
+RUN pip install --no-cache-dir "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu && \
+    pip install --no-cache-dir fastapi uvicorn "kokoro>=0.9.4" "transformers<5.0.0" soundfile numpy
 
 COPY server.py /app/server.py
 
