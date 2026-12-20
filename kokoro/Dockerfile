@@ -10,8 +10,13 @@ RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/wh
 
 COPY server.py /app/server.py
 
-# Pre-warm American (a) and British (b) pipelines so first requests do not stall
-RUN python -c "from kokoro import KPipeline; [list(KPipeline(lang_code=c)('Ready.', voice=v, speed=1.0)) for c, v in [('a', 'am_adam'), ('b', 'bf_emma')]]"
+# Pre-warm American (a) and British (b) pipelines and bake all 10 voice packs into the image
+RUN python -c "\
+from kokoro import KPipeline; \
+pa = KPipeline(lang_code='a'); \
+pb = KPipeline(lang_code='b'); \
+[list(pa('Ready.', voice=v, speed=1.0)) for v in ['af_heart','af_bella','af_nicole','af_sarah','af_sky','am_adam','am_michael']]; \
+[list(pb('Ready.', voice=v, speed=1.0)) for v in ['bf_emma','bm_george','bm_lewis']]"
 
 EXPOSE 8000
 CMD ["uvicorn", "server:app", "--host", "0.0.0.0", "--port", "8000"]
