@@ -51,11 +51,6 @@ def get_pipeline(lang_code: str) -> KPipeline:
         pipelines[lang_code] = KPipeline(lang_code=lang_code)
     return pipelines[lang_code]
 
-@app.on_event("startup")
-def warmup_pipelines():
-    get_pipeline("a")
-    get_pipeline("b")
-
 class TtsRequest(BaseModel):
     text: str
     voice: str = "am_adam"
